@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "pillow",
+  "title": "Pillow",
+  "description": "One adjustable pillow for Blender: a bed pillow in its case, a sham with a flat border, or a cushion.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/pillow",
+  "tags": [
+    "bed",
+    "bedding",
+    "bedroom",
+    "cloth",
+    "cushion",
+    "modern",
+    "pillow"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
