@@ -1,24 +1,98 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "pillow",
   "title": "Pillow",
   "description": "One adjustable pillow for Blender: a bed pillow in its case, a sham with a flat border, or a cushion.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/pillow",
-  "tags": [
-    "bed",
-    "bedding",
-    "bedroom",
-    "cloth",
-    "cushion",
-    "modern",
-    "pillow"
-  ],
+  "tags": ["bed", "bedding", "bedroom", "cloth", "cushion", "modern", "pillow"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "pillow", "name": "Pillow", "offer": {"kind": "node_group", "name": "Pillow"}, "settings": {"Seed": 1}},
+    {
+      "id": "pillow-slept-on",
+      "name": "Pillow slept on",
+      "offer": {"kind": "node_group", "name": "Pillow"},
+      "settings": {"Seed": 2, "Dent": 0.9, "Wrinkles": 1.1, "Fullness": 0.13}
+    },
+    {
+      "id": "sham",
+      "name": "Sham",
+      "offer": {"kind": "node_group", "name": "Pillow"},
+      "settings": {"Seed": 3, "Hem": 0.0, "Flange": 0.05, "Dent": 0.1, "Wrinkles": 0.3}
+    },
+    {
+      "id": "cushion-400",
+      "name": "Cushion 400",
+      "offer": {"kind": "node_group", "name": "Pillow"},
+      "settings": {"Seed": 4, "Length": 0.4, "Width": 0.4, "Hem": 0.0, "Fullness": 0.16, "Dent": 0.1, "Wrinkles": 0.3}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Pillow",
+        "kind": "node_group",
+        "file": "Pillow.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.66, "min": 0.1, "max": 2.0, "description": "Along X"},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.508, "min": 0.1, "max": 2.0},
+          {"name": "Fullness", "type": "number", "unit": "m", "default": 0.15, "min": 0.02, "max": 0.5, "description": "At its thickest"},
+          {
+            "name": "Hem",
+            "type": "number",
+            "unit": "m",
+            "default": 0.1,
+            "min": 0.0,
+            "max": 0.4,
+            "description": "The open end of the pillowcase, past the pillow"
+          },
+          {
+            "name": "Flange",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.15,
+            "description": "A flat border all round, as on a sham"
+          },
+          {
+            "name": "Dent",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Where a head has been"
+          },
+          {"name": "Wrinkles", "type": "number", "default": 0.5, "min": 0.0, "max": 1.5},
+          {
+            "name": "Droop",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.75,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Lets the ends sink towards the bed"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.2, "min": 0.0, "max": 1.0}
+        ],
+        "slots": ["Cover"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Pillow", "kind": "object", "file": "Pillow.blend"}
+    ]
   }
 }
